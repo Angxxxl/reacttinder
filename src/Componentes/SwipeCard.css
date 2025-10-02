@@ -1,0 +1,202 @@
+.swipe-card {
+  position: absolute;
+  width: 100%;
+  max-width: 400px;
+  /* Reduced height to prevent overlap with controls */
+  height: 550px;
+  background: var(--color-card);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+}
+
+.swipe-card-image {
+  position: relative;
+  width: 100%;
+  /* Fixed height to 65% to prevent image from being too large */
+  height: 65%;
+}
+
+.swipe-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.swipe-card-gradient {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  /* Adjusted gradient height */
+  height: 70%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.5) 50%, transparent 100%);
+  pointer-events: none;
+}
+
+.swipe-card-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  /* Reduced padding to fit more content */
+  padding: 20px;
+  color: white;
+  /* Added max-height and overflow for better content management */
+  max-height: 45%;
+  overflow-y: auto;
+}
+
+.swipe-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.swipe-card-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-success);
+  box-shadow: 0 0 8px var(--color-success);
+}
+
+.swipe-card-title {
+  /* Reduced font size for better fit */
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.swipe-card-year {
+  /* Reduced font size */
+  font-size: 20px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.swipe-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.swipe-card-description {
+  font-size: 13px;
+  line-height: 1.4;
+  margin-bottom: 12px;
+  opacity: 0.95;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.swipe-card-specs {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.spec-label {
+  font-size: 10px;
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.spec-value {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.swipe-card-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.feature-tag {
+  font-size: 11px;
+  padding: 3px 8px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+
+.swipe-label {
+  position: absolute;
+  top: 60px;
+  font-size: 64px;
+  font-weight: 900;
+  padding: 16px 32px;
+  border: 6px solid;
+  border-radius: var(--radius-md);
+  transform: rotate(-20deg);
+  opacity: 0.9;
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+
+.swipe-label-like {
+  left: 40px;
+  color: var(--color-success);
+  border-color: var(--color-success);
+  transform: rotate(20deg);
+}
+
+.swipe-label-nope {
+  right: 40px;
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+  transform: rotate(-20deg);
+}
+
+.swipe-label-super {
+  left: 50%;
+  transform: translateX(-50%) rotate(0deg);
+  color: var(--color-secondary);
+  border-color: var(--color-secondary);
+}
+
+@media (max-width: 768px) {
+  .swipe-card {
+    max-width: 100%;
+    /* Adjusted mobile height to prevent overlap */
+    height: calc(100vh - 240px);
+    border-radius: var(--radius-lg);
+  }
+
+  .swipe-card-content {
+    padding: 16px;
+  }
+
+  .swipe-card-title {
+    font-size: 22px;
+  }
+
+  .swipe-label {
+    font-size: 48px;
+    padding: 12px 24px;
+    border-width: 4px;
+  }
+}

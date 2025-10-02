@@ -1,0 +1,51 @@
+.favoritos-page {
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+.favoritos-main {
+  padding: 40px 0;
+}
+
+.favoritos-header {
+  margin-bottom: 32px;
+}
+
+.favoritos-title {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--color-text);
+}
+
+.favoritos-subtitle {
+  font-size: 16px;
+  color: var(--color-text-light);
+}
+
+.favoritos-actions {
+  margin-bottom: 24px;
+  display: flex;
+  gap: 12px;
+}
+
+.favoritos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 768px) {
+  .favoritos-main {
+    padding: 24px 0;
+  }
+
+  .favoritos-title {
+    font-size: 28px;
+  }
+
+  .favoritos-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

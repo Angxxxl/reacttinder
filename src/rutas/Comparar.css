@@ -1,0 +1,141 @@
+.comparar-page {
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+.comparar-main {
+  padding: 40px 0;
+}
+
+.comparar-header {
+  margin-bottom: 32px;
+}
+
+.comparar-title {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--color-text);
+}
+
+.comparar-subtitle {
+  font-size: 16px;
+  color: var(--color-text-light);
+}
+
+.comparar-table-wrapper {
+  overflow-x: auto;
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 2px 8px var(--color-shadow);
+  margin-bottom: 24px;
+}
+
+.comparar-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.comparar-th-label {
+  padding: 20px;
+  text-align: left;
+  font-weight: 700;
+  color: var(--color-text);
+  border-bottom: 2px solid var(--color-border);
+  background: var(--color-bg);
+  position: sticky;
+  left: 0;
+  z-index: 10;
+}
+
+.comparar-th-item {
+  padding: 20px;
+  border-bottom: 2px solid var(--color-border);
+  min-width: 250px;
+}
+
+.comparar-item-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.comparar-item-image {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.comparar-item-info {
+  text-align: center;
+}
+
+.comparar-item-name {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--color-text);
+}
+
+.comparar-item-fabricante {
+  font-size: 14px;
+  color: var(--color-text-light);
+}
+
+.comparar-label {
+  padding: 16px 20px;
+  font-weight: 600;
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+  position: sticky;
+  left: 0;
+  z-index: 5;
+}
+
+.comparar-value {
+  padding: 16px 20px;
+  text-align: center;
+  color: var(--color-text-light);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.comparar-score {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--color-primary);
+  color: white;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+}
+
+.comparar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 768px) {
+  .comparar-main {
+    padding: 24px 0;
+  }
+
+  .comparar-title {
+    font-size: 28px;
+  }
+
+  .comparar-th-item {
+    min-width: 200px;
+  }
+
+  .comparar-item-image {
+    width: 80px;
+    height: 80px;
+  }
+
+  .comparar-actions {
+    flex-direction: column;
+  }
+}
