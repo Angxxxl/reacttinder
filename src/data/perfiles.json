@@ -1,0 +1,222 @@
+[
+  {
+    "id": "mujer-1",
+    "tipoPerfil": "persona",
+    "nombre": "Sophie",
+    "edad": 24,
+    "distancia_km": 3,
+    "bio": "Amo caminar por **museos**, probar cafés de especialidad y analizar las pequeñas cosas. Busco charlas creativas y gente que disfrute descubrir **rincones urbanos**. La accesibilidad y la empatía son clave.",
+    "intereses": ["Arte", "Café", "Viajar", "Fotografía"],
+    "imagen": "/img/persona1.jpg",
+    "verificado": true
+  },
+  {
+    "id": "mujer-2",
+    "tipoPerfil": "persona",
+    "nombre": "Lucía",
+    "edad": 22,
+    "distancia_km": 5,
+    "bio": "Me encanta desarmar gadgets, resolver **puzzles lógicos** y mi cable a tierra es el **running temprano** al aire libre. Siempre abierta a aprender algo nuevo y construir proyectos curiosos.",
+    "intereses": ["Tecnología", "Correr", "Puzzles", "Series"],
+    "imagen": "/img/persona2.jpg",
+    "verificado": false
+  },
+  {
+    "id": "mujer-3",
+    "tipoPerfil": "persona",
+    "nombre": "María",
+    "edad": 26,
+    "distancia_km": 2,
+    "bio": "Soy fan de experimentar con **recetas veganas coloridas**. Mi adicción son los libros de psicología y el **yoga matutino**. El *journaling* me ayuda a planificar mis días.",
+    "intereses": ["Cocina", "Marketing", "Yoga", "Libros"],
+    "imagen": "/img/persona3.png",
+    "verificado": true
+  },
+  {
+    "id": "mujer-4",
+    "tipoPerfil": "persona",
+    "nombre": "Sofía",
+    "edad": 25,
+    "distancia_km": 7,
+    "bio": "**Runner amateur** (ya hice mi primer 10k) y fan del **cine clásico** en pantalla grande. Hago playlists absurdamente organizadas y persigo atardeceres para fotos minimalistas. (Mis gatos dominan mi vida).",
+    "intereses": ["Correr", "Cine", "Gatos", "Fotografía"],
+    "imagen": "/img/persona4.png",
+    "verificado": false
+  },
+  {
+    "id": "mujer-5",
+    "tipoPerfil": "persona",
+    "nombre": "Alana",
+    "edad": 23,
+    "distancia_km": 4,
+    "bio": "Cuando no estoy obsesionada con el **gaming**, me gusta la intensidad del **boxeo**. Bingeo series sci-fi y me río de todo. Busco gente con energía y un sentido del humor raro.",
+    "intereses": ["Sebastian", "Boxeo", "Velada", "Gaming"],
+    "imagen": "/img/persona5.png",
+    "verificado": true
+  },
+  {
+    "id": "mujer-6",
+    "tipoPerfil": "persona",
+    "nombre": "Camila",
+    "edad": 27,
+    "distancia_km": 9,
+    "bio": "Desconecto completamente con **música indie** y planeando **viajes improvisados** de última hora. Siempre lista para un buen festival o una escapada a la montaña.",
+    "intereses": ["Gestión", "Startups", "Música", "Viajar"],
+    "imagen": "/img/persona6.png",
+    "verificado": false
+  },
+  {
+    "id": "mujer-7",
+    "tipoPerfil": "persona",
+    "nombre": "Isabella",
+    "edad": 21,
+    "distancia_km": 6,
+    "bio": "Mi pasión es la **naturaleza**: salir a **senderismo**, hacer *birdwatching* y llenar cuadernos con dibujos de plantas. Defensora del café de prensa y los domingos sin prisa.",
+    "intereses": ["Naturaleza", "Senderismo", "Lectura", "Café"],
+    "imagen": "/img/persona7.png",
+    "verificado": false
+  },
+  {
+    "id": "mujer-8",
+    "tipoPerfil": "persona",
+    "nombre": "Elena",
+    "edad": 28,
+    "distancia_km": 11,
+    "bio": "Apasionada por el **diseño minimalista** y la luz natural. Mi vida se divide entre el *sketching* y disfrutar de **cappuccinos bien espumados**. Minimalismo cálido es mi filosofía.",
+    "intereses": ["Arquitectura", "Diseño", "Arte", "Café"],
+    "imagen": "/img/persona8.png",
+    "verificado": true
+  },
+  {
+    "id": "mujer-9",
+    "tipoPerfil": "persona",
+    "nombre": "Gabriela",
+    "edad": 24,
+    "distancia_km": 8,
+    "bio": "Vivo para la **fotografía**: persigo buena luz, **colecciono lentes antiguos** y organizo escapadas espontáneas. Busco gente para viajes cortos y muchas historias que contar.",
+    "intereses": ["Fotografía", "Viajes", "Edición", "Libros"],
+    "imagen": "/img/persona9.png",
+    "verificado": true
+  },
+  {
+    "id": "mujer-10",
+    "tipoPerfil": "persona",
+    "nombre": "Fernanda",
+    "edad": 29,
+    "distancia_km": 10,
+    "bio": "Cocino a fuego lento, experimento con fermentos y me encanta maridar con **cerveza artesanal local**. Busco gente que disfrute charlar mientras preparamos algo juntos. Me encantan los perros.",
+    "intereses": ["Cocina", "Cerveza", "Viajes", "Perros"],
+    "imagen": "/img/persona10.png",
+    "verificado": false
+  },
+  {
+    "id": "mem-ram",
+    "tipoPerfil": "memoria",
+    "tipo": "RAM",
+    "nombre": "RAM",
+    "descripcion": "Memoria de acceso aleatorio genérica que actúa como área de trabajo principal del sistema. Almacena datos temporales de procesos activos y permite cambios inmediatos. Es volátil: todo se pierde al apagar. Fundamental para multitarea fluida y respuesta rápida.",
+    "anio": 1990,
+    "imagen": "/img/RAM.jpeg",
+    "intereses": ["Multitarea", "Velocidad", "Estabilidad"],
+    "score_teorico": 50
+  },
+  {
+    "id": "mem-dram",
+    "tipoPerfil": "memoria",
+    "tipo": "DRAM",
+    "nombre": "DRAM",
+    "descripcion": "Dynamic RAM que almacena bits en capacitores que se van descargando; requiere ciclos periódicos de refresco. Ofrece alta densidad y costo contenido, base histórica de la evolución hacia SDRAM y DDR. Ideal para grandes cantidades a precio razonable.",
+    "anio": 1985,
+    "imagen": "/img/Dram.jpeg",
+    "intereses": ["Capacidad", "Refresco", "Economía"],
+    "score_teorico": 55
+  },
+  {
+    "id": "mem-sdram",
+    "tipoPerfil": "memoria",
+    "tipo": "SDRAM",
+    "nombre": "SDRAM",
+    "descripcion": "Synchronous DRAM: coordina sus operaciones con el reloj del bus, reduciendo esperas y aumentando throughput frente a DRAM asíncrona. Preámbulo esencial para la familia DDR. Mejor rendimiento en pipelines y control más predecible.",
+    "anio": 1993,
+    "imagen": "/img/SDram.jpeg",
+    "intereses": ["Sincronía", "Eficiencia", "Fiabilidad"],
+    "score_teorico": 60
+  },
+  {
+    "id": "mem-ddr-sdram",
+    "tipoPerfil": "memoria",
+    "tipo": "DDR SDRAM",
+    "nombre": "DDR SDRAM",
+    "descripcion": "Double Data Rate SDRAM: transfiere datos en flancos de subida y bajada del reloj, duplicando ancho efectivo. Evolucionó en sucesivas generaciones (DDR2→DDR5) ampliando frecuencia, prefetch y eficiencia. Clave en gaming, creación de contenido y cómputo general intensivo.",
+    "anio": 2000,
+    "imagen": "/img/ddr4-3200.jpg",
+    "intereses": ["Transferencia", "Gaming", "Overclock"],
+    "score_teorico": 70
+  },
+  {
+    "id": "mem-rdram",
+    "tipoPerfil": "memoria",
+    "tipo": "RDRAM",
+    "nombre": "RDRAM",
+    "descripcion": "Rambus DRAM con canal serial de alta velocidad y disipadores obligatorios. Innovadora para su época, pero penalizada por altos costos, licenciamiento restrictivo y latencias mayores. Marcó un camino experimental previo a la consolidación DDR.",
+    "anio": 1999,
+    "imagen": "/img/rdram-800.jpg",
+    "intereses": ["Historia", "Latencia", "Curiosidad"],
+    "score_teorico": 45
+  },
+  {
+    "id": "mem-sram",
+    "tipoPerfil": "memoria",
+    "tipo": "SRAM",
+    "nombre": "SRAM",
+    "descripcion": "Static RAM basada en celdas flip‑flop: no requiere refresco y ofrece latencias mínimas. Consumo mayor y menor densidad que DRAM, por eso se reserva para cachés L1/L2/L3 y buffers críticos. Es sinónimo de velocidad cercana al ciclo del CPU.",
+    "anio": 1980,
+    "imagen": "/img/Sram.jpeg",
+    "intereses": ["Velocidad", "Caché", "Baja Latencia"],
+    "score_teorico": 80
+  },
+  {
+    "id": "mem-rom",
+    "tipoPerfil": "memoria",
+    "tipo": "ROM",
+    "nombre": "ROM",
+    "descripcion": "Read‑Only Memory tradicional: almacena firmware esencial (arranque, microcódigo inicial). Inmutable bajo operación normal, brindando integridad y consistencia. Su evolución dio paso a variantes reprogramables como EEPROM y Flash.",
+    "anio": 1975,
+    "imagen": "/img/rom-bios.jpg",
+    "intereses": ["Firmware", "Seguridad", "Integridad"],
+    "score_teorico": 40
+  },
+  {
+    "id": "mem-eeprom",
+    "tipoPerfil": "memoria",
+    "tipo": "EEPROM",
+    "nombre": "EEPROM",
+    "descripcion": "Electrically Erasable PROM: permite borrar/escribir a nivel de bytes o bloques pequeños, ideal para configuraciones persistentes que cambian ocasionalmente (BIOS antiguas, microcontroladores). Ofrece más ciclos de escritura que Flash en ciertos contextos, a menor capacidad.",
+    "anio": 1983,
+    "imagen": "/img/eeprom-24c256.jpg",
+    "intereses": ["Persistencia", "Reescritura", "Flexibilidad"],
+    "score_teorico": 58
+  },
+  {
+    "id": "mem-cmos",
+    "tipoPerfil": "memoria",
+    "tipo": "CMOS",
+    "nombre": "CMOS",
+    "descripcion": "CMOS respaldada por batería mantiene parámetros básicos del firmware: fecha/hora, orden de arranque y opciones de hardware. Su consumo ultra bajo permite autonomía prolongada. Pieza silenciosa pero crítica para una experiencia consistente.",
+    "anio": 1985,
+    "imagen": "/img/cmos-rtc.jpg",
+    "intereses": ["Reloj", "Configuración", "Bajo Consumo"],
+    "score_teorico": 35
+  },
+  {
+    "id": "mem-cache",
+    "tipoPerfil": "memoria",
+    "tipo": "CACHE",
+    "nombre": "CACHE",
+    "descripcion": "Memoria caché: puente de altísima velocidad entre CPU y RAM principal. Almacena líneas de datos de uso reciente (localidad temporal) o próximo (localidad espacial) reduciendo latencias. Jerarquías multinivel (L1/L2/L3) maximizan equilibrio entre velocidad y capacidad.",
+    "anio": 2005,
+    "imagen": "/img/Cache.jpeg",
+    "intereses": ["Optimización", "Rendimiento", "CPU"],
+    "score_teorico": 85
+  }
+]
