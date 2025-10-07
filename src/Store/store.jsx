@@ -3,17 +3,36 @@
 import { createContext, useContext, useReducer, useEffect } from "react"
 import { getFromStorage, saveToStorage } from "./storage"
 import componentsData from "../data/components.json"
+import perfilesData from "../data/perfiles.json"
+
+function interleavePerfiles(list) {
+  const personas = list.filter(p => p.tipoPerfil === 'persona')
+  const memorias = list.filter(p => p.tipoPerfil === 'memoria')
+  // Opcional: shuffle liviano para evitar siempre el mismo orden interno
+  const shuffle = (arr) => arr.map(v => [Math.random(), v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1])
+  const a = shuffle(personas)
+  const b = shuffle(memorias)
+  const maxLen = Math.max(a.length, b.length)
+  const result = []
+  for (let i=0;i<maxLen;i++) {
+    if (i < a.length) result.push(a[i])
+    if (i < b.length) result.push(b[i])
+  }
+  return result
+}
 
 const StoreContext = createContext()
 
+// Mezclamos las 10 personas y 10 memorias arquetipo como cola inicial solicitada
 const initialState = {
-  colaSwipe: [...componentsData],
+  colaSwipe: interleavePerfiles(perfilesData),
   likes: [],
   superLikes: [],
   nopes: [],
   favoritos: [],
   comparacion: [],
   historial: [],
+  matches: [], // solo se generan para memorias
   preferencias: {
     tiposInteres: [],
   },
@@ -21,17 +40,39 @@ const initialState = {
 
 function storeReducer(state, action) {
   switch (action.type) {
-    case "HYDRATE":
-      return { ...state, ...action.payload }
+    case "HYDRATE": {
+      const validIds = new Set(perfilesData.map(p => p.id))
+      const incoming = action.payload?.colaSwipe || []
+      const filtered = incoming.filter(i => validIds.has(i.id))
+      const finalCola = filtered.length ? filtered : interleavePerfiles(perfilesData)
+      return {
+        ...state,
+        ...action.payload,
+        colaSwipe: finalCola,
+        matches: (action.payload?.matches || []).filter(m => validIds.has(m.id)),
+        likes: (action.payload?.likes || []).filter(m => validIds.has(m.id)),
+        superLikes: (action.payload?.superLikes || []).filter(m => validIds.has(m.id)),
+        nopes: (action.payload?.nopes || []).filter(m => validIds.has(m.id)),
+        historial: (action.payload?.historial || []).filter(h => !h.item || validIds.has(h.item.id)),
+      }
+    }
+    case "REORDER_INTERLEAVED": {
+      return {
+        ...state,
+        colaSwipe: interleavePerfiles(perfilesData)
+      }
+    }
 
     case "LIKE": {
       const item = state.colaSwipe[0]
       if (!item) return state
+      const isMemoria = item.tipoPerfil === "memoria" || (item.tipoPerfil !== "persona")
       return {
         ...state,
         colaSwipe: state.colaSwipe.slice(1),
         likes: [...state.likes, item],
-        historial: [{ action: "like", item }, ...state.historial],
+        matches: isMemoria ? [...state.matches, item] : state.matches,
+        historial: [{ action: isMemoria ? "match" : "like", item }, ...state.historial],
       }
     }
 
@@ -49,12 +90,14 @@ function storeReducer(state, action) {
     case "SUPER_LIKE": {
       const item = state.colaSwipe[0]
       if (!item) return state
+      const isMemoria = item.tipoPerfil === "memoria" || (item.tipoPerfil !== "persona")
       return {
         ...state,
         colaSwipe: state.colaSwipe.slice(1),
         superLikes: [...state.superLikes, item],
         favoritos: [...state.favoritos, item],
-        historial: [{ action: "super", item }, ...state.historial],
+        matches: isMemoria ? [...state.matches, item] : state.matches,
+        historial: [{ action: isMemoria ? "match" : "super", item }, ...state.historial],
       }
     }
 
@@ -75,6 +118,17 @@ function storeReducer(state, action) {
       } else if (lastAction.action === "super") {
         newState.superLikes = state.superLikes.filter((i) => i.id !== lastAction.item.id)
         newState.favoritos = state.favoritos.filter((i) => i.id !== lastAction.item.id)
+      } else if (lastAction.action === "match") {
+        // un match se originó de un like o super sobre memoria
+        newState.likes = state.likes.filter((i) => i.id !== lastAction.item.id)
+        newState.superLikes = state.superLikes.filter((i) => i.id !== lastAction.item.id)
+        newState.favoritos = state.favoritos.filter((i) => i.id !== lastAction.item.id)
+        newState.matches = state.matches.filter((i) => i.id !== lastAction.item.id)
+      }
+
+      // Si era match también estaba en matches
+      if (lastAction.action === "match") {
+        newState.matches = state.matches.filter((i) => i.id !== lastAction.item.id)
       }
 
       return newState
@@ -108,11 +162,15 @@ function storeReducer(state, action) {
         preferencias: action.payload,
       }
 
-    case "RESET":
+    case "CLEAR_MATCHES":
       return {
-        ...initialState,
-        colaSwipe: [...componentsData],
+        ...state,
+        matches: [],
+        historial: state.historial.filter(h => h.action !== 'match'),
       }
+
+    case "RESET":
+      return { ...initialState }
 
     default:
       return state
@@ -142,6 +200,8 @@ export function StoreProvider({ children }) {
     setComparacion: (ids) => dispatch({ type: "SET_COMPARACION", payload: ids }),
     setPreferencias: (prefs) => dispatch({ type: "SET_PREFERENCIAS", payload: prefs }),
     reset: () => dispatch({ type: "RESET" }),
+    clearMatches: () => dispatch({ type: "CLEAR_MATCHES" }),
+    reorderInterleaved: () => dispatch({ type: "REORDER_INTERLEAVED" }),
   }
 
   return <StoreContext.Provider value={{ state, actions }}>{children}</StoreContext.Provider>
